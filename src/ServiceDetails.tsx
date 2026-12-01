@@ -1,10 +1,13 @@
 import { Link, useParams } from "react-router-dom";
+import { useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   MapPin,
   MessageCircle,
+  Menu,
+  X,
 } from "lucide-react";
 
 const whatsappNumber = "918806121167";
@@ -163,6 +166,7 @@ export default function ServiceDetails() {
   const { slug } = useParams();
 
   const service = serviceDetails.find((item) => item.slug === slug);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   if (!service) {
     return (
@@ -177,6 +181,74 @@ export default function ServiceDetails() {
 
   return (
     <main className="min-h-screen bg-white text-slate-900">
+      {/* Service Page Navbar */}
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white shadow-sm">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+          {/* Logo */}
+          <Link to="/" className="flex flex-col">
+            <span className="text-base font-black tracking-tight text-slate-900 sm:text-2xl">
+              TILE WORKS <span className="text-blue-600">GOA.</span>
+            </span>
+            <span className="text-[8px] tracking-[2.5px] text-slate-500 sm:text-xs sm:tracking-[4px]">
+              TILE FITTING SPECIALISTS
+            </span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-700 md:flex">
+            <Link to="/" className="hover:text-blue-600">
+              Home
+            </Link>
+            <Link to="/#about" className="hover:text-blue-600">
+              About
+            </Link>
+            <Link to="/#services" className="hover:text-blue-600">
+              Services
+            </Link>
+            <Link to="/#gallery" className="hover:text-blue-600">
+              Gallery
+            </Link>
+            <Link
+              to="/#contact"
+              className="rounded-full bg-yellow-400 px-5 py-3 text-slate-950 hover:bg-yellow-300"
+            >
+              Contact Us
+            </Link>
+          </nav>
+
+          {/* Mobile Hamburger Button */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="p-2 text-slate-900 md:hidden"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+          >
+            {menuOpen ? <X size={28} /> : <Menu size={28} />}
+          </button>
+        </div>
+
+        {/* Mobile Dropdown Menu */}
+        {menuOpen && (
+          <nav className="border-t border-slate-100 bg-white px-5 py-4 shadow-lg md:hidden">
+            {[
+              { name: "Home", link: "/" },
+              { name: "About", link: "/#about" },
+              { name: "Services", link: "/#services" },
+              { name: "Gallery", link: "/#gallery" },
+              { name: "Contact", link: "/#contact" },
+            ].map((item) => (
+              <Link
+                key={item.name}
+                to={item.link}
+                onClick={() => setMenuOpen(false)}
+                className="block border-b border-slate-100 py-4 font-semibold text-slate-700 hover:text-blue-600"
+              >
+                {item.name}
+              </Link>
+            ))}
+          </nav>
+        )}
+      </header>
+
       {/* Page Banner */}
       <section className="bg-[#082b59] px-6 py-20 text-white">
         <div className="mx-auto max-w-7xl">

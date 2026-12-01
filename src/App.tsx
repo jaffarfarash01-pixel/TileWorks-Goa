@@ -155,14 +155,14 @@ function App() {
 
               <div className="invisible absolute left-0 top-full z-50 w-72 translate-y-2 border-b-2 border-orange-500 bg-white py-3 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                 {services.map((service) => (
-                  <a
+                  <Link
                     key={service.title}
-                    href="#services"
+                    to={`/services/${service.slug}`}
                     className="flex items-center gap-3 px-6 py-3 font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
                   >
                     <span className="size-2 rounded-full bg-orange-500" />
                     {service.title}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -228,9 +228,9 @@ function App() {
             {servicesOpen && (
               <div className="bg-slate-50 py-2">
                 {services.map((service) => (
-                  <a
+                  <Link
                     key={service.title}
-                    href="#services"
+                    to={`/services/${service.slug}`}
                     onClick={() => {
                       setMenuOpen(false);
                       setServicesOpen(false);
@@ -238,7 +238,7 @@ function App() {
                     className="block px-5 py-3 text-sm text-slate-600 hover:text-blue-600"
                   >
                     {service.title}
-                  </a>
+                  </Link>
                 ))}
               </div>
             )}
@@ -281,17 +281,19 @@ function App() {
       >
         <div className="mx-auto w-full max-w-7xl px-6 py-24 lg:px-10">
           <span className="inline-block rounded-full bg-blue-50 px-4 py-2 text-xs font-bold text-blue-700">
-            Professional · Reliable · Quality Tile Work
+            Professional Tile Fitting Services Across Goa
           </span>
 
-          <h1 className="mt-7 max-w-2xl text-5xl font-black leading-[1.1] tracking-tight md:text-7xl">
-            Beautiful Spaces.
-            <span className="block text-blue-600">Perfect Tile Fitting.</span>
-          </h1>
+          <h2 className="mt-4 text-4xl font-black leading-tight md:text-5xl">
+            Your Trusted Tile Fitting Service
+            <span className="text-blue-600"> Across Goa.</span>
+          </h2>
 
-          <p className="mt-6 max-w-lg text-lg leading-8 text-slate-600">
-            Professional tile fitting solutions for homes, parking areas,
-            bathrooms, kitchens and outdoor spaces in Ponda and nearby Goa.
+          <p className="mt-6 leading-8 text-slate-600">
+            Tile Works Goa provides tile fitting services across Goa. From house
+            flooring and bathroom tiles to parking tiles, paver blocks, marble
+            and granite fitting, we take enquiries for a wide range of
+            residential and outdoor tile work.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
@@ -507,8 +509,9 @@ function App() {
             </h2>
 
             <p className="mt-5 max-w-xl leading-8 text-blue-100">
-              Explore our range of tile fitting services and contact us to
-              discuss your next project in Ponda and nearby Goa.
+              We provide a range of tile fitting services across Goa. Contact us
+              to discuss your project, share its location and understand the
+              work required.
             </p>
 
             <div className="mt-9 grid grid-cols-2 gap-6">
@@ -516,7 +519,7 @@ function App() {
                 "Multiple Tile Services",
                 "Residential & Outdoor Work",
                 "Direct Communication",
-                "Local Service Area",
+                "Service Across Goa",
               ].map((item) => (
                 <div key={item} className="flex items-start gap-3">
                   <CheckCircle2 className="shrink-0 text-yellow-400" />
@@ -626,7 +629,7 @@ function App() {
             {[
               [
                 "Which areas do you serve?",
-                "We provide tile fitting services in Ponda and nearby areas in Goa.",
+                "We provide tile fitting services across Goa. Contact us with your project location to discuss your requirements.",
               ],
               [
                 "What types of tile work do you provide?",
@@ -656,7 +659,6 @@ function App() {
         </div>
       </section>
 
-      
       {/* Contact */}
       <section id="contact" className="bg-blue-50 px-6 py-20 lg:px-10">
         <div className="mx-auto max-w-7xl">
@@ -670,13 +672,13 @@ function App() {
             </h2>
 
             <p className="mx-auto mt-5 max-w-xl leading-7 text-slate-500">
-              Share a few details with us. We will contact you to discuss your
-              tile fitting requirements.
+              Share your project details and location. We provide tile fitting
+              services across Goa and will contact you to discuss your
+              requirements.
             </p>
           </div>
 
           <div className="mt-12 grid items-start gap-8 lg:grid-cols-2">
-
             {/* Contact Details */}
             <div className="rounded-3xl bg-white p-7 shadow-sm sm:p-9">
               <h3 className="text-2xl font-bold text-slate-900">
@@ -709,7 +711,7 @@ function App() {
 
               <p className="mt-8 flex items-center gap-2 text-sm text-slate-500">
                 <MapPin size={17} className="text-blue-600" />
-                Ponda, Goa, India
+                Based in Ponda, Goa · Serving Across Goa
               </p>
             </div>
 
@@ -724,7 +726,7 @@ function App() {
 
                 if (!/^[6-9]\d{9}$/.test(customerPhone)) {
                   setPhoneError(
-                    "Please enter a valid 10-digit Indian mobile number."
+                    "Please enter a valid 10-digit Indian mobile number.",
                   );
                   return;
                 }
@@ -741,11 +743,7 @@ function App() {
 
                 const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
-                window.open(
-                  whatsappUrl,
-                  "_blank",
-                  "noopener,noreferrer"
-                );
+                window.open(whatsappUrl, "_blank", "noopener,noreferrer");
               }}
               className="rounded-3xl bg-white p-7 shadow-sm sm:p-9"
             >
@@ -758,7 +756,6 @@ function App() {
               </p>
 
               <div className="mt-7 space-y-5">
-
                 {/* Name */}
                 <div>
                   <label
@@ -772,9 +769,7 @@ function App() {
                     id="customer-name"
                     type="text"
                     value={customerName}
-                    onChange={(event) =>
-                      setCustomerName(event.target.value)
-                    }
+                    onChange={(event) => setCustomerName(event.target.value)}
                     placeholder="Enter your name"
                     required
                     className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
@@ -811,9 +806,7 @@ function App() {
                     placeholder="Enter 10-digit mobile number"
                     required
                     aria-invalid={Boolean(phoneError)}
-                    aria-describedby={
-                      phoneError ? "phone-error" : undefined
-                    }
+                    aria-describedby={phoneError ? "phone-error" : undefined}
                     className={`w-full rounded-xl border px-4 py-3 outline-none transition focus:ring-2 ${
                       phoneError
                         ? "border-red-500 focus:border-red-500 focus:ring-red-100"
@@ -843,9 +836,7 @@ function App() {
                   <select
                     id="service-type"
                     value={selectedService}
-                    onChange={(event) =>
-                      setSelectedService(event.target.value)
-                    }
+                    onChange={(event) => setSelectedService(event.target.value)}
                     required
                     className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                   >
@@ -854,10 +845,7 @@ function App() {
                     </option>
 
                     {services.map((service) => (
-                      <option
-                        key={service.slug}
-                        value={service.title}
-                      >
+                      <option key={service.slug} value={service.title}>
                         {service.title}
                       </option>
                     ))}
@@ -875,16 +863,14 @@ function App() {
                 </button>
 
                 <p className="text-center text-xs leading-5 text-slate-500">
-                  WhatsApp will open with your enquiry message.
-                  Please press Send in WhatsApp to submit it.
+                  WhatsApp will open with your enquiry message. Please press
+                  Send in WhatsApp to submit it.
                 </p>
-
               </div>
             </form>
           </div>
         </div>
       </section>
-
 
       {/* Footer */}
       <footer className="bg-[#061d3b] px-6 py-12 text-white lg:px-10">
@@ -894,7 +880,8 @@ function App() {
               TILE WORKS <span className="text-yellow-400">GOA.</span>
             </h2>
             <p className="mt-4 max-w-xs text-sm leading-7 text-blue-100">
-              Professional tile fitting services in Ponda and nearby areas.
+              Professional tile fitting services for residential and outdoor
+              projects across Goa.{" "}
             </p>
           </div>
 
