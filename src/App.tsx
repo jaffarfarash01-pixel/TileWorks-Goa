@@ -78,35 +78,30 @@ const phoneNumber = "+917499491064";
 const whatsappNumber = "918806121167";
 
 const projects = [
+  { image: "/projects/floor-1.png" },
+  { image: "/projects/floor-2.png" },
+  { image: "/projects/bathroom-1.jpg" },
+  { image: "/projects/kitchen.jpg" },
+  { image: "/projects/parking-1.jpg" },
+  { image: "/projects/paver-1.jpg" },
+  { image: "/projects/paver-1.jpg" },
   {
-    image: "/projects/floor-1.png",
-    title: "House Floor Tiles",
-    category: "Flooring",
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900",
   },
   {
-    image: "/projects/floor-2.png",
-    title: "Floor Tile Installation",
-    category: "Flooring",
+    image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900",
   },
   {
-    image: "/projects/bathroom-1.jpg",
-    title: "Bathroom Tile Work",
-    category: "Bathroom",
+    image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900",
   },
   {
-    image: "/projects/kitchen-1.jpg",
-    title: "Kitchen Tile Work",
-    category: "Kitchen",
+    image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=900",
   },
   {
-    image: "/projects/parking-1.jpg",
-    title: "Parking Tiles",
-    category: "Parking",
+    image: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=900",
   },
   {
-    image: "/projects/paver-1.jpg",
-    title: "Paver Block Fitting",
-    category: "Outdoor",
+    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900",
   },
 ];
 
@@ -118,6 +113,13 @@ function App() {
   const [customerPhone, setCustomerPhone] = useState("");
   const [selectedService, setSelectedService] = useState("");
   const [phoneError, setPhoneError] = useState("");
+
+  // const [menuOpen, setMenuOpen] = useState(false);
+  const [galleryOpen, setGalleryOpen] = useState(false);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [zoom, setZoom] = useState(1);
+
+  const [showAllServices, setShowAllServices] = useState(false);
 
   return (
     <main className="min-h-screen bg-white text-slate-900">
@@ -154,22 +156,21 @@ function App() {
               </button>
 
               <div className="invisible absolute left-0 top-full z-50 w-72 translate-y-2 border-b-2 border-orange-500 bg-white py-3 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                {services.map((service) => (
-                  <Link
-                    key={service.title}
-                    to={`/services/${service.slug}`}
-                    className="flex items-center gap-3 px-6 py-3 font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
-                  >
-                    <span className="size-2 rounded-full bg-orange-500" />
-                    {service.title}
-                  </Link>
-                ))}
+                {services
+                  .slice(0, showAllServices ? services.length : 6)
+                  .map((service) => (
+                    <Link
+                      key={service.title}
+                      to={`/services/${service.slug}`}
+                      className="flex items-center gap-3 px-6 py-3 font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
+                    >
+                      <span className="size-2 rounded-full bg-orange-500" />
+                      {service.title}
+                    </Link>
+                  ))}
               </div>
             </div>
 
-            <a href="#process" className="hover:text-blue-600">
-              Process
-            </a>
             <a href="#gallery" className="hover:text-blue-600">
               Photo Gallery
             </a>
@@ -242,14 +243,6 @@ function App() {
                 ))}
               </div>
             )}
-
-            <a
-              href="#process"
-              onClick={() => setMenuOpen(false)}
-              className="block border-b border-slate-100 py-3 font-semibold"
-            >
-              Process
-            </a>
 
             <a
               href="#gallery"
@@ -353,44 +346,57 @@ function App() {
           </div>
 
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, index) => {
-              const Icon = service.icon;
+            {services
+              .slice(0, showAllServices ? services.length : 6)
+              .map((service, index) => {
+                const Icon = service.icon;
 
-              return (
-                <article
-                  key={service.title}
-                  className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl"
-                >
-                  <div className="flex h-16 items-center justify-between px-6">
-                    <div className="flex size-11 items-center justify-center rounded-full bg-blue-50 text-blue-600">
-                      <Icon size={22} />
+                return (
+                  <article
+                    key={service.title}
+                    className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl"
+                  >
+                    <div className="flex h-16 items-center justify-between px-6">
+                      <div className="flex size-11 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+                        <Icon size={22} />
+                      </div>
+
+                      <span className="text-sm font-bold text-slate-300">
+                        0{index + 1}
+                      </span>
                     </div>
 
-                    <span className="text-sm font-bold text-slate-300">
-                      0{index + 1}
-                    </span>
-                  </div>
+                    <div className="px-6 pb-7">
+                      <h3 className="text-xl font-bold">{service.title}</h3>
 
-                  <div className="px-6 pb-7">
-                    <h3 className="text-xl font-bold">{service.title}</h3>
+                      <p className="mt-3 min-h-14 leading-7 text-slate-500">
+                        {service.description}
+                      </p>
 
-                    <p className="mt-3 min-h-14 leading-7 text-slate-500">
-                      {service.description}
-                    </p>
-
-                    <Link
-                      to={`/services/${service.slug}`}
-                      className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-800"
-                    >
-                      Read More
-                      <ArrowUpRight size={17} />
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
+                      <Link
+                        to={`/services/${service.slug}`}
+                        className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-800"
+                      >
+                        Read More
+                        <ArrowUpRight size={17} />
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
           </div>
         </div>
+        {services.length > 6 && (
+          <div className="mt-10 text-center">
+            <button
+              onClick={() => setShowAllServices(!showAllServices)}
+              className="rounded-full border-2 border-blue-600 px-8 py-3 font-bold text-blue-600 transition hover:bg-blue-600 hover:text-white"
+            >
+              {showAllServices ? "Show Less" : "Show All Services"}
+              <ArrowUpRight size={18} className="ml-2 inline" />
+            </button>
+          </div>
+        )}
       </section>
 
       {/* About */}
@@ -448,54 +454,6 @@ function App() {
         </div>
       </section>
 
-      {/* Process */}
-      <section id="process" className="px-6 py-24 lg:px-10">
-        <div className="mx-auto max-w-7xl text-center">
-          <p className="text-xs font-black uppercase tracking-[3px] text-blue-600">
-            How It Works
-          </p>
-
-          <h2 className="mt-3 text-4xl font-black md:text-5xl">
-            Our Simple 4-Step Process
-          </h2>
-
-          <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              [
-                "01",
-                "Contact Us",
-                "Tell us about your tile fitting requirements.",
-              ],
-              [
-                "02",
-                "Discuss Your Project",
-                "Share the location and details of the work.",
-              ],
-              [
-                "03",
-                "Plan the Work",
-                "Discuss the work and project requirements.",
-              ],
-              [
-                "04",
-                "Complete the Work",
-                "Get in touch to arrange your tile fitting work.",
-              ],
-            ].map(([number, title, description]) => (
-              <div key={number} className="text-center">
-                <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-blue-600 text-xl font-black text-white shadow-lg shadow-blue-200">
-                  {number}
-                </div>
-                <h3 className="mt-5 text-xl font-bold">{title}</h3>
-                <p className="mx-auto mt-3 max-w-xs leading-7 text-slate-500">
-                  {description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Why Choose Us */}
       <section className="overflow-hidden bg-[#082b59] px-6 py-20 text-white lg:px-10">
         <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2">
@@ -546,118 +504,152 @@ function App() {
             <p className="text-xs font-black uppercase tracking-[3px] text-blue-600">
               Our Portfolio
             </p>
-
             <h2 className="mt-3 text-4xl font-black md:text-5xl">
               Our Recent Projects
             </h2>
-
             <p className="mx-auto mt-4 max-w-2xl text-slate-500">
               Take a look at some of our tile fitting and flooring work.
             </p>
           </div>
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project) => (
-              <div
-                key={project.image}
-                className="group overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+          {/* First 6 Images */}
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {projects.slice(0, 6).map((project, index) => (
+              <button
+                key={index}
+                onClick={() => {
+                  setSelectedImage(project.image);
+                  setZoom(1);
+                }}
+                className="group overflow-hidden rounded-xl"
               >
-                <div className="h-64 overflow-hidden">
+                <img
+                  src={project.image}
+                  alt="Tile work project"
+                  className="h-40 w-full object-cover transition duration-500 group-hover:scale-110 sm:h-56"
+                />
+              </button>
+            ))}
+          </div>
+
+          {/* View All Photos */}
+          <div className="mt-10 text-center">
+            <button
+              onClick={() => setGalleryOpen(true)}
+              className="inline-flex items-center gap-2 rounded-full border-2 border-blue-600 px-7 py-3 font-bold text-blue-600 transition hover:bg-blue-600 hover:text-white"
+            >
+              <Camera size={19} />
+              View All Photos ({projects.length})
+              <ArrowUpRight size={18} />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Full Gallery Popup */}
+      {galleryOpen && (
+        <div className="fixed inset-0 z-[100] overflow-y-auto bg-slate-950/95 p-5 sm:p-8">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-8 flex items-center justify-between">
+              <h2 className="text-2xl font-black text-white sm:text-3xl">
+                All Project Photos
+              </h2>
+
+              <button
+                onClick={() => setGalleryOpen(false)}
+                className="rounded-full bg-white/10 p-3 text-white hover:bg-white/20"
+                aria-label="Close gallery"
+              >
+                <X size={24} />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {projects.map((project, index) => (
+                <button
+                  key={index}
+                  onClick={() => {
+                    setSelectedImage(project.image);
+                    setZoom(1);
+                  }}
+                  className="overflow-hidden rounded-xl"
+                >
                   <img
                     src={project.image}
-                    alt={project.title}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+                    alt="Tile work project"
+                    className="h-40 w-full object-cover transition duration-300 hover:scale-105 sm:h-56"
                     loading="lazy"
                   />
-                </div>
+                </button>
+              ))}
+            </div>
 
-                <div className="p-5">
-                  <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
-                    {project.category}
-                  </p>
-
-                  <h3 className="mt-2 text-lg font-bold text-slate-900">
-                    {project.title}
-                  </h3>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <a
-              href={`https://wa.me/${whatsappNumber}`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-yellow-400 px-7 py-4 font-bold text-slate-950 hover:bg-yellow-300"
-            >
-              Discuss Your Project
-              <ArrowUpRight size={18} />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="px-6 py-24 lg:px-10">
-        <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2">
-          <div>
-            <p className="text-xs font-black uppercase tracking-[3px] text-blue-600">
-              FAQ
-            </p>
-
-            <h2 className="mt-4 text-4xl font-black">
-              Frequently Asked Questions
-            </h2>
-
-            <p className="mt-5 leading-8 text-slate-500">
-              Have questions about our tile fitting services? Contact us for
-              more information.
-            </p>
-
-            <a
-              href={`https://wa.me/${whatsappNumber}`}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-7 inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-700"
-            >
-              Ask on WhatsApp <ArrowUpRight size={18} />
-            </a>
-          </div>
-
-          <div className="space-y-4">
-            {[
-              [
-                "Which areas do you serve?",
-                "We provide tile fitting services across Goa. Contact us with your project location to discuss your requirements.",
-              ],
-              [
-                "What types of tile work do you provide?",
-                "Our services include paver blocks, parking tiles, house flooring, bathroom and kitchen tiles, marble and granite fitting, and tile repair.",
-              ],
-              [
-                "How can I enquire about a project?",
-                "You can contact us directly by phone or WhatsApp to discuss your requirements.",
-              ],
-              [
-                "Can I share project details and photos?",
-                "Yes. You can share your project details and photos through WhatsApp.",
-              ],
-            ].map(([question, answer]) => (
-              <details
-                key={question}
-                className="group rounded-xl border border-slate-200 p-5"
+            <div className="mt-10 text-center">
+              <button
+                onClick={() => setGalleryOpen(false)}
+                className="rounded-full bg-yellow-400 px-8 py-3 font-bold text-slate-950 hover:bg-yellow-300"
               >
-                <summary className="cursor-pointer list-none font-bold">
-                  {question}
-                  <span className="float-right text-xl text-blue-600">+</span>
-                </summary>
-                <p className="mt-4 leading-7 text-slate-500">{answer}</p>
-              </details>
-            ))}
+                Close Gallery
+              </button>
+            </div>
           </div>
         </div>
-      </section>
+      )}
+
+      {/* Fullscreen Zoomable Image Viewer */}
+      {selectedImage && (
+        <div
+          className="fixed inset-0 z-[110] flex items-center justify-center overflow-hidden bg-black/95 p-4"
+          onClick={() => {
+            setSelectedImage(null);
+            setZoom(1);
+          }}
+        >
+          <button
+            onClick={() => {
+              setSelectedImage(null);
+              setZoom(1);
+            }}
+            className="absolute right-5 top-5 z-20 rounded-full bg-white/10 p-3 text-white hover:bg-white/20"
+            aria-label="Close image"
+          >
+            <X size={26} />
+          </button>
+
+          <img
+            src={selectedImage}
+            alt="Enlarged tile work"
+            onClick={(e) => e.stopPropagation()}
+            style={{ transform: `scale(${zoom})` }}
+            className="max-h-[80vh] max-w-full rounded-lg object-contain transition-transform duration-200"
+          />
+
+          <div
+            className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-5 rounded-full bg-white/10 px-5 py-3 text-white backdrop-blur-md"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setZoom((current) => Math.max(1, current - 0.25))}
+              className="text-2xl"
+              aria-label="Zoom out"
+            >
+              −
+            </button>
+
+            <span className="min-w-12 text-center text-sm">
+              {Math.round(zoom * 100)}%
+            </span>
+
+            <button
+              onClick={() => setZoom((current) => Math.min(3, current + 0.25))}
+              className="text-2xl"
+              aria-label="Zoom in"
+            >
+              +
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Contact */}
       <section id="contact" className="bg-blue-50 px-6 py-20 lg:px-10">
