@@ -85,7 +85,6 @@ const projects = [
   { image: "/projects/paver-1.jpg" },
   { image: "/projects/home.jpg" },
   { image: "/projects/floor-2.jpg" },
- 
 ];
 
 function App() {
@@ -123,7 +122,7 @@ function App() {
               Home
             </a>
 
-            <a href="#about" className="hover:text-blue-600">
+            <a href="/about" className="hover:text-blue-600">
               About Us
             </a>
 
@@ -246,68 +245,81 @@ function App() {
       </header>
 
       {/* Hero */}
-      <section
-        id="home"
-        className="relative flex min-h-[600px] items-center overflow-hidden bg-cover bg-center"
-        style={{
-          backgroundImage:
-            "linear-gradient(90deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.92) 42%, rgba(255,255,255,0.08) 100%), url('./projects/tile-fitter.png')",
-        }}
+    {/* Hero */}
+<section
+  id="home"
+  className="relative flex min-h-[600px] items-center overflow-hidden bg-cover bg-[position:75%_center] lg:bg-center"
+  style={{
+    backgroundImage: "url('/projects/tile-fitter.png')",
+  }}
+>
+  {/* Background overlay */}
+  <div className="absolute inset-0 bg-white/55 sm:bg-gradient-to-r sm:from-white sm:via-white/95 sm:to-white/10" />
+
+  {/* Hero Content */}
+  <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 lg:px-10">
+
+    <span className="inline-block rounded-full bg-blue-50 px-4 py-2 text-xs font-bold text-blue-700">
+      Professional Tile Fitting Services Across Goa
+    </span>
+
+    <h2 className="mt-4 text-4xl font-black leading-tight md:text-5xl">
+      Your Trusted Tile Fitting Service
+      <span className="text-blue-600"> Across Goa.</span>
+    </h2>
+
+    <p className="mt-6 leading-8 text-slate-600">
+      Tile Works Goa provides tile fitting services across Goa. From house
+      flooring and bathroom tiles to parking tiles, paver blocks, marble
+      and granite fitting, we take enquiries for a wide range of
+      residential and outdoor tile work.
+    </p>
+
+    <div className="mt-9 flex flex-wrap gap-4">
+      <a
+        href={`https://wa.me/${whatsappNumber}`}
+        target="_blank"
+        rel="noreferrer"
+        className="flex items-center gap-2 rounded-full bg-yellow-400 px-7 py-4 font-bold text-slate-950 shadow-lg shadow-yellow-400/20 hover:bg-yellow-300"
       >
-        <div className="mx-auto w-full max-w-7xl px-6 py-24 lg:px-10">
-          <span className="inline-block rounded-full bg-blue-50 px-4 py-2 text-xs font-bold text-blue-700">
-            Professional Tile Fitting Services Across Goa
-          </span>
+        <MessageCircle size={19} />
+        Get a Free Quote
+        <ArrowUpRight size={18} />
+      </a>
 
-          <h2 className="mt-4 text-4xl font-black leading-tight md:text-5xl">
-            Your Trusted Tile Fitting Service
-            <span className="text-blue-600"> Across Goa.</span>
-          </h2>
+      <a
+        href={`tel:${phoneNumber}`}
+        className="flex items-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-4 font-bold hover:bg-slate-50"
+      >
+        <Phone size={19} />
+        Call Now
+      </a>
+    </div>
 
-          <p className="mt-6 leading-8 text-slate-600">
-            Tile Works Goa provides tile fitting services across Goa. From house
-            flooring and bathroom tiles to parking tiles, paver blocks, marble
-            and granite fitting, we take enquiries for a wide range of
-            residential and outdoor tile work.
-          </p>
+    <div className="mt-12 flex flex-wrap gap-7 text-sm font-semibold text-slate-600">
+      <span className="flex items-center gap-2">
+        <CheckCircle2 className="text-blue-600" size={18} />
+        Multiple Tile Services
+      </span>
 
-          <div className="mt-9 flex flex-wrap gap-4">
-            <a
-              href={`https://wa.me/${whatsappNumber}`}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 rounded-full bg-yellow-400 px-7 py-4 font-bold text-slate-950 shadow-lg shadow-yellow-400/20 hover:bg-yellow-300"
-            >
-              <MessageCircle size={19} />
-              Get a Free Quote
-              <ArrowUpRight size={18} />
-            </a>
+      <span className="flex items-center gap-2">
+        <CheckCircle2 className="text-blue-600" size={18} />
+        Residential & Outdoor Work
+      </span>
 
-            <a
-              href={`tel:${phoneNumber}`}
-              className="flex items-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-4 font-bold hover:bg-slate-50"
-            >
-              <Phone size={19} />
-              Call Now
-            </a>
-          </div>
+      <span className="flex items-center gap-2">
+        <CheckCircle2 className="text-blue-600" size={18} />
+        Direct Enquiries
+      </span>
 
-          <div className="mt-12 flex flex-wrap gap-7 text-sm font-semibold text-slate-600">
-            <span className="flex items-center gap-2">
-              <CheckCircle2 className="text-blue-600" size={18} />
-              Multiple Tile Services
-            </span>
-            <span className="flex items-center gap-2">
-              <CheckCircle2 className="text-blue-600" size={18} />
-              Residential & Outdoor Work
-            </span>
-            <span className="flex items-center gap-2">
-              <CheckCircle2 className="text-blue-600" size={18} />
-              Direct Enquiries
-            </span>
-          </div>
-        </div>
-      </section>
+      <span className="flex items-center gap-2">
+        <CheckCircle2 className="text-blue-600" size={18} />
+        20+ Years of Experience
+      </span>
+    </div>
+
+  </div>
+</section>
 
       {/* Services */}
       <section id="services" className="bg-white px-6 py-24 lg:px-10">
@@ -380,7 +392,6 @@ function App() {
           </div>
         )}
       </section>
-
 
       {/* Project Gallery */}
       <section id="gallery" className="bg-slate-50 px-6 py-24 lg:px-10">
@@ -768,7 +779,7 @@ function App() {
               <a href="#home" className="block hover:text-yellow-400">
                 Home
               </a>
-              <a href="#about" className="block hover:text-yellow-400">
+              <a href="/about" className="block hover:text-yellow-400">
                 About Us
               </a>
               <a href="#services" className="block hover:text-yellow-400">
@@ -782,26 +793,74 @@ function App() {
 
           <div>
             <h3 className="font-bold text-yellow-400">Our Services</h3>
+
             <div className="mt-5 space-y-3 text-sm text-blue-100">
-              <p>Floor Tiles Fitting</p>
-              <p>Parking Tiles Fitting</p>
-              <p>Bathroom & Kitchen Tiles</p>
-              <p>Marble & Granite Fitting</p>
+              {[
+                { title: "Paver Blocks Fitting", slug: "paver-blocks-fitting" },
+                {
+                  title: "Parking Tiles Fitting",
+                  slug: "parking-tiles-fitting",
+                },
+                {
+                  title: "House Floor Tiles Fitting",
+                  slug: "house-floor-tiles",
+                },
+                {
+                  title: "Bathroom & Kitchen Tiles",
+                  slug: "bathroom-kitchen-tiles",
+                },
+                {
+                  title: "Marble & Granite Fitting",
+                  slug: "marble-granite-fitting",
+                },
+                { title: "Tile Repair & Replacement", slug: "tile-repair" },
+                { title: "Other Tile Work", slug: "other-tile-work" },
+              ].map((service) => (
+                <Link
+                  key={service.slug}
+                  to={`/services/${service.slug}`}
+                  className="block transition hover:text-yellow-400"
+                >
+                  {service.title}
+                </Link>
+              ))}
             </div>
           </div>
 
           <div>
             <h3 className="font-bold text-yellow-400">Contact</h3>
+
             <div className="mt-5 space-y-4 text-sm text-blue-100">
-              <p className="flex items-center gap-2">
-                <Phone size={16} /> +91 74994 91064
-              </p>
-              <p className="flex items-center gap-2">
-                <MessageCircle size={16} /> +91 88061 21167
-              </p>
-              <p className="flex items-center gap-2">
-                <MapPin size={16} /> Ponda, Goa
-              </p>
+              {/* Phone */}
+              <a
+                href="tel:+917499491064"
+                className="flex items-center gap-2 transition hover:text-yellow-400"
+              >
+                <Phone size={16} />
+                +91 74994 91064
+              </a>
+
+              {/* WhatsApp */}
+              <a
+                href="https://wa.me/918806121167"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 transition hover:text-yellow-400"
+              >
+                <MessageCircle size={16} />
+                +91 88061 21167
+              </a>
+
+              {/* Location */}
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Ponda+Goa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 transition hover:text-yellow-400"
+              >
+                <MapPin size={16} />
+                Ponda, Goa
+              </a>
             </div>
           </div>
         </div>
