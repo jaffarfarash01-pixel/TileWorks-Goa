@@ -18,12 +18,6 @@ import {
   Camera,
 } from "lucide-react";
 
-type GalleryItem = {
-  id: number;
-  url: string;
-  type: "image" | "video";
-  name: string;
-};
 
 const services = [
   {
