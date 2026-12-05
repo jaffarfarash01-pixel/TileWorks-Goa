@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   Menu,
   X,
-  Upload,
   MapPin,
   Hammer,
   House,
@@ -16,7 +15,6 @@ import {
   Gem,
   RefreshCw,
   ChevronDown,
-  Play,
   Camera,
 } from "lucide-react";
 
@@ -78,31 +76,16 @@ const phoneNumber = "+917499491064";
 const whatsappNumber = "918806121167";
 
 const projects = [
-  { image: "/projects/floor-1.png" },
-  { image: "/projects/floor-2.png" },
-  { image: "/projects/bathroom-1.jpg" },
+  { image: "/projects/pavers.jpg" },
+  { image: "/projects/bathroom.jpeg" },
   { image: "/projects/kitchen.jpg" },
-  { image: "/projects/parking-1.jpg" },
+  { image: "/projects/granite.jpg" },
+  { image: "/projects/chokat.jpg" },
+  { image: "/projects/steps.jpg" },
   { image: "/projects/paver-1.jpg" },
-  { image: "/projects/paver-1.jpg" },
-  {
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=900",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=900",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900",
-  },
+  { image: "/projects/home.jpg" },
+  { image: "/projects/floor-2.jpg" },
+ 
 ];
 
 function App() {
@@ -114,7 +97,6 @@ function App() {
   const [selectedService, setSelectedService] = useState("");
   const [phoneError, setPhoneError] = useState("");
 
-  // const [menuOpen, setMenuOpen] = useState(false);
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [zoom, setZoom] = useState(1);
@@ -130,7 +112,7 @@ function App() {
             href="#home"
             className="text-xl font-black tracking-tight text-slate-900"
           >
-            TILE WORKS <span className="text-blue-600">GOA.</span>
+            TILE WORKS <span className="text-yellow-400">GOA.</span>
             <span className="block text-[10px] font-medium tracking-[3px] text-slate-500">
               TILE FITTING SPECIALISTS
             </span>
@@ -155,7 +137,7 @@ function App() {
                 />
               </button>
 
-              <div className="invisible absolute left-0 top-full z-50 w-72 translate-y-2 border-b-2 border-orange-500 bg-white py-3 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              <div className="invisible absolute left-0 top-full z-50 w-72 translate-y-2 bg-white py-3 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                 {services
                   .slice(0, showAllServices ? services.length : 6)
                   .map((service) => (
@@ -164,7 +146,7 @@ function App() {
                       to={`/services/${service.slug}`}
                       className="flex items-center gap-3 px-6 py-3 font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
                     >
-                      <span className="size-2 rounded-full bg-orange-500" />
+                      <span className="size-2 rounded-full bg-green-500" />
                       {service.title}
                     </Link>
                   ))}
@@ -207,13 +189,13 @@ function App() {
               Home
             </a>
 
-            <a
-              href="#about"
+            <Link
+              to="/about"
               onClick={() => setMenuOpen(false)}
               className="block border-b border-slate-100 py-3 font-semibold"
             >
               About Us
-            </a>
+            </Link>
 
             <button
               onClick={() => setServicesOpen(!servicesOpen)}
@@ -266,10 +248,10 @@ function App() {
       {/* Hero */}
       <section
         id="home"
-        className="relative flex min-h-[570px] items-center overflow-hidden bg-cover bg-center"
+        className="relative flex min-h-[600px] items-center overflow-hidden bg-cover bg-center"
         style={{
           backgroundImage:
-            "linear-gradient(90deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.92) 42%, rgba(255,255,255,0.08) 100%), url('./projects/paver-1.jpg')",
+            "linear-gradient(90deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.92) 42%, rgba(255,255,255,0.08) 100%), url('./projects/tile-fitter.png')",
         }}
       >
         <div className="mx-auto w-full max-w-7xl px-6 py-24 lg:px-10">
@@ -399,103 +381,6 @@ function App() {
         )}
       </section>
 
-      {/* About */}
-      <section id="about" className="bg-blue-50 px-6 py-24 lg:px-10">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
-          <div className="overflow-hidden rounded-3xl">
-            <img
-              src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85"
-              alt="Modern tiled home interior"
-              className="h-[400px] w-full object-cover"
-            />
-          </div>
-
-          <div>
-            <p className="text-xs font-black uppercase tracking-[3px] text-blue-600">
-              About Tile Works Goa
-            </p>
-
-            <h2 className="mt-4 text-4xl font-black leading-tight md:text-5xl">
-              Your Local Tile Fitting Service in
-              <span className="text-blue-600"> Goa.</span>
-            </h2>
-
-            <p className="mt-6 leading-8 text-slate-600">
-              Tile Works Goa provides tile fitting services in Ponda and nearby
-              areas. From house flooring and bathroom tiles to parking tiles,
-              paver blocks, marble and granite fitting, we help customers with
-              their tile work requirements.
-            </p>
-
-            <div className="mt-7 grid grid-cols-2 gap-4">
-              {[
-                "House Floor Tiles",
-                "Parking Tile Work",
-                "Bathroom & Kitchen",
-                "Tile Repair Work",
-              ].map((item) => (
-                <p
-                  key={item}
-                  className="flex items-center gap-2 text-sm font-semibold"
-                >
-                  <CheckCircle2 className="shrink-0 text-blue-600" size={18} />
-                  {item}
-                </p>
-              ))}
-            </div>
-
-            <a
-              href="#contact"
-              className="mt-9 inline-flex items-center gap-2 rounded-full bg-yellow-400 px-7 py-4 font-bold hover:bg-yellow-300"
-            >
-              Contact Us <ArrowUpRight size={18} />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Us */}
-      <section className="overflow-hidden bg-[#082b59] px-6 py-20 text-white lg:px-10">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[3px] text-yellow-400">
-              Why Choose Us
-            </p>
-
-            <h2 className="mt-4 text-4xl font-black md:text-5xl">
-              Tile Work That Makes Your Space Better.
-            </h2>
-
-            <p className="mt-5 max-w-xl leading-8 text-blue-100">
-              We provide a range of tile fitting services across Goa. Contact us
-              to discuss your project, share its location and understand the
-              work required.
-            </p>
-
-            <div className="mt-9 grid grid-cols-2 gap-6">
-              {[
-                "Multiple Tile Services",
-                "Residential & Outdoor Work",
-                "Direct Communication",
-                "Service Across Goa",
-              ].map((item) => (
-                <div key={item} className="flex items-start gap-3">
-                  <CheckCircle2 className="shrink-0 text-yellow-400" />
-                  <span className="text-sm font-semibold">{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="overflow-hidden rounded-3xl">
-            <img
-              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
-              alt="Modern tiled interior project"
-              className="h-[340px] w-full object-cover"
-            />
-          </div>
-        </div>
-      </section>
 
       {/* Project Gallery */}
       <section id="gallery" className="bg-slate-50 px-6 py-24 lg:px-10">

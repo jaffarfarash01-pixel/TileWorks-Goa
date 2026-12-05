@@ -8,6 +8,7 @@ import {
   MessageCircle,
   Menu,
   X,
+  ChevronDown,
 } from "lucide-react";
 
 const whatsappNumber = "918806121167";
@@ -167,6 +168,7 @@ export default function ServiceDetails() {
 
   const service = serviceDetails.find((item) => item.slug === slug);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
 
   if (!service) {
     return (
@@ -181,71 +183,155 @@ export default function ServiceDetails() {
 
   return (
     <main className="min-h-screen bg-white text-slate-900">
-      {/* Service Page Navbar */}
-      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white shadow-sm">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-          {/* Logo */}
-          <Link to="/" className="flex flex-col">
-            <span className="text-base font-black tracking-tight text-slate-900 sm:text-2xl">
-              TILE WORKS <span className="text-blue-600">GOA.</span>
-            </span>
-            <span className="text-[8px] tracking-[2.5px] text-slate-500 sm:text-xs sm:tracking-[4px]">
+      {/* Navigation */}
+      <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 shadow-sm backdrop-blur">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-10">
+          <Link
+            to="/"
+            className="text-xl font-black tracking-tight text-slate-900"
+          >
+            TILE WORKS <span className="text-yellow-400">GOA.</span>
+            <span className="block text-[10px] font-medium tracking-[3px] text-slate-500">
               TILE FITTING SPECIALISTS
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-700 md:flex">
-            <Link to="/" className="hover:text-blue-600">
+          <div className="hidden items-center gap-7 text-sm font-semibold lg:flex">
+            <Link to="/#home" className="hover:text-blue-600">
               Home
             </Link>
+
             <Link to="/#about" className="hover:text-blue-600">
-              About
+              About Us
             </Link>
-            <Link to="/#services" className="hover:text-blue-600">
-              Services
-            </Link>
+
+            {/* Services Dropdown */}
+            <div className="group relative">
+              <button className="flex items-center gap-1 py-3 hover:text-blue-600">
+                Services
+                <ChevronDown
+                  size={16}
+                  className="transition-transform duration-200 group-hover:rotate-180"
+                />
+              </button>
+
+              <div className="invisible absolute left-0 top-full z-50 w-72 translate-y-2 bg-white py-3 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                {serviceDetails.map((item) => (
+                  <Link
+                    key={item.slug}
+                    to={`/services/${item.slug}`}
+                    className="flex items-center gap-3 px-6 py-3 font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
+                  >
+                    <span className="size-2 rounded-full bg-green-500" />
+                    {item.shortTitle}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
             <Link to="/#gallery" className="hover:text-blue-600">
-              Gallery
+              Photo Gallery
             </Link>
+
+            <Link to="/#contact" className="hover:text-blue-600">
+              Contact Us
+            </Link>
+          </div>
+
+          {/* WhatsApp Button */}
+          <a
+            href={`https://wa.me/${whatsappNumber}`}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden items-center gap-2 rounded-full bg-yellow-400 px-6 py-3 text-sm font-bold text-slate-950 hover:bg-yellow-300 lg:flex"
+          >
+            Get a Quote <ArrowUpRight size={17} />
+          </a>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="rounded-lg p-2 lg:hidden"
+            aria-label="Toggle navigation"
+          >
+            {menuOpen ? <X /> : <Menu />}
+          </button>
+        </nav>
+
+        {/* Mobile Navigation */}
+        {menuOpen && (
+          <div className="border-t border-slate-100 bg-white px-6 py-5 lg:hidden">
+            <Link
+              to="/#home"
+              onClick={() => setMenuOpen(false)}
+              className="block border-b border-slate-100 py-3 font-semibold"
+            >
+              Home
+            </Link>
+
+            <Link
+              to="/#about"
+              onClick={() => setMenuOpen(false)}
+              className="block border-b border-slate-100 py-3 font-semibold"
+            >
+              About Us
+            </Link>
+
+            <button
+              onClick={() => setServicesOpen(!servicesOpen)}
+              className="flex w-full items-center justify-between border-b border-slate-100 py-3 font-semibold"
+            >
+              Services
+              <ChevronDown
+                size={18}
+                className={`transition-transform ${servicesOpen ? "rotate-180" : ""}`}
+              />
+            </button>
+
+            {servicesOpen && (
+              <div className="bg-slate-50 py-2">
+                {serviceDetails.map((item) => (
+                  <Link
+                    key={item.slug}
+                    to={`/services/${item.slug}`}
+                    onClick={() => {
+                      setMenuOpen(false);
+                      setServicesOpen(false);
+                    }}
+                    className="block px-5 py-3 text-sm text-slate-600 hover:text-blue-600"
+                  >
+                    {item.shortTitle}
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            <Link
+              to="/#gallery"
+              onClick={() => setMenuOpen(false)}
+              className="block border-b border-slate-100 py-3 font-semibold"
+            >
+              Photo Gallery
+            </Link>
+
             <Link
               to="/#contact"
-              className="rounded-full bg-yellow-400 px-5 py-3 text-slate-950 hover:bg-yellow-300"
+              onClick={() => setMenuOpen(false)}
+              className="block py-3 font-semibold"
             >
               Contact Us
             </Link>
-          </nav>
 
-          {/* Mobile Hamburger Button */}
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="p-2 text-slate-900 md:hidden"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-          >
-            {menuOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
-        </div>
-
-        {/* Mobile Dropdown Menu */}
-        {menuOpen && (
-          <nav className="border-t border-slate-100 bg-white px-5 py-4 shadow-lg md:hidden">
-            {[
-              { name: "Home", link: "/" },
-              { name: "About", link: "/#about" },
-              { name: "Services", link: "/#services" },
-              { name: "Gallery", link: "/#gallery" },
-              { name: "Contact", link: "/#contact" },
-            ].map((item) => (
-              <Link
-                key={item.name}
-                to={item.link}
-                onClick={() => setMenuOpen(false)}
-                className="block border-b border-slate-100 py-4 font-semibold text-slate-700 hover:text-blue-600"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </nav>
+            <a
+              href={`https://wa.me/${whatsappNumber}`}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 flex items-center justify-center gap-2 rounded-full bg-yellow-400 px-6 py-3 font-bold text-slate-950"
+            >
+              Get a Quote <ArrowUpRight size={17} />
+            </a>
+          </div>
         )}
       </header>
 
