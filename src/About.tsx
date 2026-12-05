@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import {
@@ -31,7 +30,7 @@ const reasons = [
     icon: Award,
     title: "20+ Years of Experience",
     description:
-      "Our business is backed by over 17 years of hands-on experience in tile fitting and related work.",
+      "Our business is backed by over 20+ years of hands-on experience in tile fitting and related work.",
   },
   {
     icon: Users,
@@ -64,11 +63,9 @@ export default function About() {
 
   return (
     <main className="overflow-hidden bg-white text-slate-900">
-
       {/* Navigation */}
       <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 shadow-sm backdrop-blur">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-10">
-
           <Link
             to="/"
             onClick={closeMenu}
@@ -82,7 +79,6 @@ export default function About() {
 
           {/* Desktop Navigation */}
           <div className="hidden items-center gap-7 text-sm font-semibold lg:flex">
-
             <Link to="/" className="hover:text-blue-600">
               Home
             </Link>
@@ -153,7 +149,6 @@ export default function About() {
         {/* Mobile Navigation */}
         {menuOpen && (
           <div className="border-t border-slate-100 bg-white px-6 py-5 lg:hidden">
-
             <Link
               to="/"
               onClick={closeMenu}
@@ -243,8 +238,8 @@ export default function About() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-600 md:text-lg">
-            A family-run tile fitting business bringing experience,
-            dedication and careful workmanship to projects across Goa.
+            A family-run tile fitting business bringing experience, dedication
+            and careful workmanship to projects across Goa.
           </p>
 
           <div className="mt-9 flex flex-wrap justify-center gap-4">
@@ -268,7 +263,6 @@ export default function About() {
       {/* About Business */}
       <section className="px-6 py-20 lg:px-10 lg:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
-
           <div className="relative">
             <div className="overflow-hidden rounded-3xl">
               <img
@@ -280,9 +274,7 @@ export default function About() {
 
             <div className="absolute -bottom-6 right-5 rounded-2xl bg-yellow-400 p-5 shadow-xl md:right-[-20px]">
               <p className="text-4xl font-black">20+</p>
-              <p className="mt-1 text-sm font-bold">
-                Years of Experience
-              </p>
+              <p className="mt-1 text-sm font-bold">Years of Experience</p>
             </div>
           </div>
 
@@ -292,27 +284,28 @@ export default function About() {
             </p>
 
             <h2 className="mt-4 text-3xl font-black leading-tight md:text-5xl">
-              A Family Business Built on
+              Built on
               <span className="text-blue-600"> Experience & Trust.</span>
             </h2>
 
             <p className="mt-6 leading-8 text-slate-600">
-              Tile Works Goa is a family-run tile fitting business built around
-              practical experience and a passion for quality workmanship. Our
-              journey is led by my father, who brings over 17 years of
-              experience in tile fitting and installation.
+              I am the owner and founder of Tile Works Goa, a professional tile
+              fitting business dedicated to delivering quality workmanship and
+              reliable installation services. With a team bringing over 20+ years
+              of combined experience, we focus on providing dependable solutions
+              for every project.
             </p>
 
             <p className="mt-4 leading-8 text-slate-600">
-              Over the years, we have worked on different types of tile
-              projects, including house flooring, bathrooms, kitchens, parking
-              areas, paver blocks, marble and granite work.
+              We undertake a wide range of tile work, including house flooring,
+              bathrooms, kitchens, parking areas, paver blocks, marble and
+              granite installation.
             </p>
 
             <p className="mt-4 leading-8 text-slate-600">
-              Today, with our team, we continue to help customers across Goa
-              with their tile fitting requirements, focusing on careful work
-              and a neat finish.
+              We serve customers across Goa, focusing on careful installation,
+              attention to detail and neat finishing. Our goal is to deliver
+              quality results and build lasting customer trust through our work.
             </p>
 
             <div className="mt-7 space-y-3">
@@ -326,10 +319,7 @@ export default function About() {
                   key={item}
                   className="flex items-center gap-3 font-semibold text-slate-700"
                 >
-                  <CheckCircle2
-                    className="shrink-0 text-blue-600"
-                    size={20}
-                  />
+                  <CheckCircle2 className="shrink-0 text-blue-600" size={20} />
                   {item}
                 </p>
               ))}
@@ -341,13 +331,10 @@ export default function About() {
       {/* Experience Highlights */}
       <section className="bg-blue-600 px-6 py-14 text-center text-white lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-3">
-
           <div>
             <Award className="mx-auto mb-3" size={36} />
             <p className="text-3xl font-black">20+</p>
-            <p className="mt-2 text-sm text-blue-100">
-              Years of Experience
-            </p>
+            <p className="mt-2 text-sm text-blue-100">Years of Experience</p>
           </div>
 
           <div>
@@ -365,14 +352,12 @@ export default function About() {
               Tile fitting services throughout Goa
             </p>
           </div>
-
         </div>
       </section>
 
       {/* Our Team */}
       <section className="bg-blue-50 px-6 py-20 lg:px-10 lg:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
-
           <div>
             <p className="text-xs font-black uppercase tracking-[3px] text-blue-600">
               The People Behind Our Work
@@ -385,8 +370,8 @@ export default function About() {
 
             <p className="mt-6 leading-8 text-slate-600">
               Every successful tile installation requires experience,
-              coordination and attention to detail. Our team works together
-              to complete different types of tile fitting projects.
+              coordination and attention to detail. Our team works together to
+              complete different types of tile fitting projects.
             </p>
 
             <p className="mt-4 leading-8 text-slate-600">
@@ -407,14 +392,12 @@ export default function About() {
               className="h-[350px] w-full object-cover md:h-[430px]"
             />
           </div>
-
         </div>
       </section>
 
       {/* Why Choose Us */}
       <section className="px-6 py-20 lg:px-10 lg:py-24">
         <div className="mx-auto max-w-7xl">
-
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-black uppercase tracking-[3px] text-blue-600">
               Why Choose Us
@@ -426,8 +409,8 @@ export default function About() {
             </h2>
 
             <p className="mt-5 leading-7 text-slate-600">
-              We bring experience, teamwork and attention to detail to
-              different types of tile fitting projects.
+              We bring experience, teamwork and attention to detail to different
+              types of tile fitting projects.
             </p>
           </div>
 
@@ -444,9 +427,7 @@ export default function About() {
                     <Icon size={28} />
                   </div>
 
-                  <h3 className="mt-6 text-xl font-black">
-                    {reason.title}
-                  </h3>
+                  <h3 className="mt-6 text-xl font-black">{reason.title}</h3>
 
                   <p className="mt-3 text-sm leading-7 text-slate-600">
                     {reason.description}
@@ -455,14 +436,12 @@ export default function About() {
               );
             })}
           </div>
-
         </div>
       </section>
 
       {/* Services */}
       <section className="bg-blue-50 px-6 py-20 lg:px-10 lg:py-24">
         <div className="mx-auto max-w-7xl">
-
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-black uppercase tracking-[3px] text-blue-600">
               What We Do
@@ -474,8 +453,8 @@ export default function About() {
             </h2>
 
             <p className="mt-5 leading-7 text-slate-600">
-              We handle a variety of tile fitting and installation
-              requirements for different spaces.
+              We handle a variety of tile fitting and installation requirements
+              for different spaces.
             </p>
           </div>
 
@@ -486,10 +465,7 @@ export default function About() {
                 to={`/services/${service.slug}`}
                 className="flex items-center gap-3 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm transition hover:border-blue-300 hover:shadow-md"
               >
-                <CheckCircle2
-                  className="shrink-0 text-blue-600"
-                  size={21}
-                />
+                <CheckCircle2 className="shrink-0 text-blue-600" size={21} />
                 <span className="font-bold text-slate-700">
                   {service.title}
                 </span>
@@ -505,14 +481,12 @@ export default function About() {
               Explore Our Services <ArrowUpRight size={18} />
             </Link>
           </div>
-
         </div>
       </section>
 
       {/* Final CTA */}
       <section className="px-6 py-20 lg:px-10 lg:py-24">
         <div className="mx-auto max-w-7xl rounded-[32px] bg-blue-600 px-7 py-14 text-center text-white md:px-16 md:py-20">
-
           <p className="text-xs font-black uppercase tracking-[3px] text-blue-100">
             Let's Discuss Your Project
           </p>
@@ -533,10 +507,8 @@ export default function About() {
             <Phone size={18} />
             Contact Us <ArrowUpRight size={18} />
           </Link>
-
         </div>
       </section>
-
     </main>
   );
 }
